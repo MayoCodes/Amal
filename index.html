@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -502,7 +503,294 @@
             transition: all 0.3s ease;
         }
 
-        /* Profile Section */
+        /* Quran Reader Styles */
+        .quran-reader {
+            background: var(--primary-dark);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            color: var(--white);
+        }
+
+        .reader-header {
+            background: var(--secondary-dark);
+            padding: 0;
+        }
+
+        .reader-tabs {
+            display: flex;
+            gap: 0;
+        }
+
+        .reader-tab {
+            flex: 1;
+            padding: 1.2rem 2rem;
+            background: var(--accent-dark);
+            color: var(--text-light);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .reader-tab.active {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .reader-tab:hover:not(.active) {
+            background: var(--primary-dark);
+            color: var(--cream);
+        }
+
+        .surah-selector {
+            padding: 2rem;
+            background: var(--secondary-dark);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .surah-dropdown {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            border: 2px solid var(--accent-dark);
+            border-radius: var(--border-radius);
+            background: var(--primary-dark);
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .surah-dropdown:focus {
+            outline: none;
+            border-color: var(--cream);
+        }
+
+        .reader-controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .reader-controls .control-btn {
+            background: var(--accent-dark);
+            border: 1px solid var(--cream);
+        }
+
+        .reader-controls .control-btn:hover {
+            background: var(--cream);
+            color: var(--primary-dark);
+        }
+
+        .surah-display {
+            min-height: 600px;
+        }
+
+        .surah-header-display {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));
+            border-bottom: 2px solid var(--accent-dark);
+        }
+
+        .surah-name-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            direction: rtl;
+        }
+
+        .surah-name-english {
+            font-size: 1.3rem;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .bismillah {
+            font-size: 1.8rem;
+            color: var(--cream);
+            padding: 1rem;
+            border-top: 1px solid var(--accent-dark);
+            margin-top: 1rem;
+        }
+
+        .reading-mode, .translation-mode {
+            display: flex;
+            min-height: 500px;
+        }
+
+        .info-section {
+            width: 300px;
+            background: var(--secondary-dark);
+            padding: 2rem;
+            border-right: 2px solid var(--accent-dark);
+        }
+
+        .surah-info-panel h4 {
+            color: var(--cream);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .surah-info-panel p {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+        }
+
+        .verses-container, .verses-with-translation {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+
+        .verse-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--cream);
+        }
+
+        .verse-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: var(--cream);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            font-weight: 600;
+            margin-left: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .verse-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            line-height: 2.5;
+            direction: rtl;
+            text-align: right;
+            margin: 1rem 0;
+            color: var(--white);
+        }
+
+        .verse-translation {
+            font-size: 1rem;
+            color: var(--cream);
+            line-height: 1.6;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .verse-placeholder {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+
+        .verse-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: var(--secondary-dark);
+            border-top: 1px solid var(--accent-dark);
+        }
+
+        .page-indicator {
+            font-weight: 500;
+            color: var(--cream);
+        }
+
+        .translation-mode .verse-item {
+            border-left-color: #4CAF50;
+        }
+
+        .translation-mode .verse-arabic {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .translation-mode .verse-translation {
+            font-size: 1.1rem;
+            color: var(--white);
+            opacity: 1;
+            font-style: normal;
+        }
+
+        /* Audio Controls */
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .audio-progress {
+            flex: 1;
+            height: 4px;
+            background: var(--accent-dark);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .audio-progress-bar {
+            height: 100%;
+            background: var(--cream);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive Design for Quran Reader */
+        @media (max-width: 768px) {
+            .reading-mode, .translation-mode {
+                flex-direction: column;
+            }
+
+            .info-section {
+                width: 100%;
+                border-right: none;
+                border-bottom: 2px solid var(--accent-dark);
+            }
+
+            .surah-selector {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .reader-controls {
+                justify-content: center;
+            }
+
+            .surah-name-arabic {
+                font-size: 2rem;
+            }
+
+            .verse-arabic {
+                font-size: 1.4rem;
+                line-height: 2;
+            }
+        }
         .profile-card {
             background: var(--white);
             padding: 2.5rem;
@@ -632,6 +920,10 @@
                     <i class="fas fa-volume-up"></i>
                     Hidayah (هداية)
                 </div>
+                <div class="nav-tab" data-section="quran">
+                    <i class="fas fa-book-quran"></i>
+                    Quran Reader
+                </div>
                 <div class="nav-tab" data-section="taallum">
                     <i class="fas fa-book-open"></i>
                     Ta'allum (تعلم)
@@ -722,6 +1014,98 @@
                 </div>
             </section>
 
+            <!-- Quran Reader Section -->
+            <section id="quran" class="section">
+                <div class="quran-reader">
+                    <!-- Reader Header -->
+                    <div class="reader-header">
+                        <div class="reader-tabs">
+                            <div class="reader-tab active" data-mode="reading">
+                                <i class="fas fa-book-open"></i>
+                                Reading
+                            </div>
+                            <div class="reader-tab" data-mode="translation">
+                                <i class="fas fa-language"></i>
+                                Translation
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Surah Selection -->
+                    <div class="surah-selector">
+                        <select id="surahSelect" class="surah-dropdown">
+                            <option value="">Loading Surahs...</option>
+                        </select>
+                        <div class="reader-controls">
+                            <button class="control-btn" id="prevAyah" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="control-btn" id="playAudio">
+                                <i class="fas fa-play"></i>
+                                Play Audio
+                            </button>
+                            <button class="control-btn" id="nextAyah" disabled>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Surah Display -->
+                    <div class="surah-display" id="surahDisplay">
+                        <div class="surah-header-display">
+                            <h2 class="surah-name-arabic" id="surahNameArabic">اختر سورة</h2>
+                            <h3 class="surah-name-english" id="surahNameEnglish">Select a Surah</h3>
+                            <div class="bismillah arabic-text" id="bismillah" style="display: none;">
+                                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                            </div>
+                        </div>
+
+                        <!-- Reading Mode -->
+                        <div class="reading-mode" id="readingMode">
+                            <div class="info-section">
+                                <div class="surah-info-panel">
+                                    <h4><i class="fas fa-info-circle"></i> Surah Info</h4>
+                                    <div id="surahInfoContent">
+                                        <p>Select a surah to view information</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="verses-container" id="versesContainer">
+                                <div class="verse-placeholder">
+                                    <i class="fas fa-book-open"></i>
+                                    <p>Choose a surah from the dropdown to begin reading</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Translation Mode -->
+                        <div class="translation-mode hidden" id="translationMode">
+                            <div class="verses-with-translation" id="versesWithTranslation">
+                                <div class="verse-placeholder">
+                                    <i class="fas fa-language"></i>
+                                    <p>Translation view will appear here</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Page Navigation -->
+                        <div class="page-navigation" id="pageNavigation" style="display: none;">
+                            <button class="control-btn" id="prevPage" disabled>
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <span class="page-indicator" id="pageIndicator">Page 1</span>
+                            <button class="control-btn" id="nextPage" disabled>
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio Player -->
+                <audio id="audioPlayer" style="display: none;"></audio>
+            </section>
+
             <!-- Ta'allum (Learning) Section -->
             <section id="taallum" class="section">
                 <div class="welcome-card">
@@ -787,22 +1171,22 @@
         // ========================================
         
         // 1. FIREBASE CONFIG - Get from Firebase Console
-        const firebaseConfig = {
-            apiKey: "AIzaSyC2Vo_w2IdxZ3cDSKPKMVJfIeq003ziJoE", 
-            authDomain: "amal-987d8.firebaseapp.com", 
-            databaseURL: "https://amal-987d8-default-rtdb.firebaseio.com", 
-            projectId: "amal-987d8", 
-            storageBucket: "amal-987d8.firebasestorage.app", 
-            messagingSenderId: "243812225551", 
-            appId: "1:243812225551:web:db78ff0e8e58e343c4c97a", 
-            measurementId: "G-GL0ZWVZEVC" };
-             // 2. GEMINI API KEY - Get from Google AI Studio 
-            const GEMINI_API_KEY = "AIzaSyD-LS_IeJhdHptukFXDik65nSyJdgFICqg";
+        const FIREBASE_CONFIG = {
+            apiKey: "YOUR_FIREBASE_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        
+        // 2. GEMINI API KEY - Get from Google AI Studio
+        const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY";
         
         // 3. Al-Quran Cloud API (Free - No key needed)
         const QURAN_API_BASE = "https://api.alquran.cloud/v1";
         
-        // ========================================
+    // ========================================
         // Global app state
         let currentUser = null;
         let isListening = false;
@@ -812,14 +1196,325 @@
         let auth = null;
         let db = null;
 
+        // Quran Reader State
+        let surahs = [];
+        let currentSurah = null;
+        let currentAyah = 1;
+        let currentPage = 1;
+        let ayahsPerPage = 10;
+        let audioPlayer = null;
+        let currentMode = 'reading';
+
         // Initialize app
         document.addEventListener('DOMContentLoaded', function() {
             console.log("🚀 Amal app starting...");
             initializeApp();
             setupEventListeners();
             setupSpeechRecognition();
+            loadSurahs(); // Load Quran surahs
+            setupQuranReader(); // Setup Quran reader functionality
             console.log("✅ Amal app initialized successfully");
         });
+
+        // ========================================
+        // QURAN READER FUNCTIONALITY
+        // ========================================
+
+        async function loadSurahs() {
+            try {
+                const response = await fetch(`${QURAN_API_BASE}/surah`);
+                const data = await response.json();
+                
+                if (data.code === 200) {
+                    surahs = data.data;
+                    populateSurahDropdown();
+                    console.log("✅ Loaded", surahs.length, "surahs");
+                }
+            } catch (error) {
+                console.error('Error loading surahs:', error);
+                updateStatusIndicator('error', 'Failed to load Quran chapters');
+            }
+        }
+
+        function populateSurahDropdown() {
+            const select = document.getElementById('surahSelect');
+            select.innerHTML = '<option value="">Select a Surah</option>';
+            
+            surahs.forEach(surah => {
+                const option = document.createElement('option');
+                option.value = surah.number;
+                option.textContent = `${surah.number}. ${surah.englishName} (${surah.name})`;
+                select.appendChild(option);
+            });
+        }
+
+        function setupQuranReader() {
+            audioPlayer = document.getElementById('audioPlayer');
+            
+            // Audio event listeners
+            audioPlayer.addEventListener('loadstart', () => {
+                updateAudioButton('loading');
+            });
+            
+            audioPlayer.addEventListener('canplay', () => {
+                updateAudioButton('ready');
+            });
+            
+            audioPlayer.addEventListener('play', () => {
+                updateAudioButton('playing');
+            });
+            
+            audioPlayer.addEventListener('pause', () => {
+                updateAudioButton('paused');
+            });
+            
+            audioPlayer.addEventListener('ended', () => {
+                updateAudioButton('ready');
+            });
+        }
+
+        function switchReaderMode(mode) {
+            currentMode = mode;
+            
+            // Update tab appearance
+            document.querySelectorAll('.reader-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-mode="${mode}"]`).classList.add('active');
+            
+            // Switch content view
+            const readingMode = document.getElementById('readingMode');
+            const translationMode = document.getElementById('translationMode');
+            
+            if (mode === 'reading') {
+                readingMode.classList.remove('hidden');
+                translationMode.classList.add('hidden');
+            } else {
+                readingMode.classList.add('hidden');
+                translationMode.classList.remove('hidden');
+            }
+            
+            // Reload current surah in new mode
+            if (currentSurah) {
+                displaySurah(currentSurah);
+            }
+        }
+
+        async function handleSurahSelection(event) {
+            const surahNumber = parseInt(event.target.value);
+            if (!surahNumber) return;
+            
+            currentSurah = surahs.find(s => s.number === surahNumber);
+            currentPage = 1;
+            currentAyah = 1;
+            
+            await displaySurah(currentSurah);
+        }
+
+        async function displaySurah(surah) {
+            try {
+                // Update header
+                document.getElementById('surahNameArabic').textContent = surah.name;
+                document.getElementById('surahNameEnglish').textContent = 
+                    `${surah.englishName} (${surah.englishNameTranslation})`;
+                
+                // Show/hide Bismillah (not for Surah 1 and 9)
+                const bismillah = document.getElementById('bismillah');
+                if (surah.number !== 1 && surah.number !== 9) {
+                    bismillah.style.display = 'block';
+                } else {
+                    bismillah.style.display = 'none';
+                }
+                
+                // Update surah info
+                updateSurahInfo(surah);
+                
+                // Load and display verses
+                await loadAndDisplayVerses(surah.number);
+                
+                // Update navigation
+                updateNavigation();
+                
+            } catch (error) {
+                console.error('Error displaying surah:', error);
+                updateStatusIndicator('error', 'Failed to load surah');
+            }
+        }
+
+        function updateSurahInfo(surah) {
+            const infoContent = document.getElementById('surahInfoContent');
+            infoContent.innerHTML = `
+                <p><strong>Name:</strong> ${surah.englishName}</p>
+                <p><strong>Arabic:</strong> ${surah.name}</p>
+                <p><strong>Meaning:</strong> ${surah.englishNameTranslation}</p>
+                <p><strong>Verses:</strong> ${surah.numberOfAyahs}</p>
+                <p><strong>Revelation:</strong> ${surah.revelationType}</p>
+            `;
+        }
+
+        async function loadAndDisplayVerses(surahNumber) {
+            try {
+                // Load Arabic verses
+                const arabicResponse = await fetch(`${QURAN_API_BASE}/surah/${surahNumber}/ar.alafasy`);
+                const arabicData = await arabicResponse.json();
+                
+                let translationData = null;
+                if (currentMode === 'translation') {
+                    // Load English translation
+                    const translationResponse = await fetch(`${QURAN_API_BASE}/surah/${surahNumber}/en.asad`);
+                    translationData = await translationResponse.json();
+                }
+                
+                if (arabicData.code === 200) {
+                    const verses = arabicData.data.ayahs;
+                    displayVerses(verses, translationData?.data?.ayahs);
+                }
+                
+            } catch (error) {
+                console.error('Error loading verses:', error);
+                updateStatusIndicator('error', 'Failed to load verses');
+            }
+        }
+
+        function displayVerses(arabicVerses, translationVerses = null) {
+            const startIndex = (currentPage - 1) * ayahsPerPage;
+            const endIndex = Math.min(startIndex + ayahsPerPage, arabicVerses.length);
+            const versesToShow = arabicVerses.slice(startIndex, endIndex);
+            
+            const container = currentMode === 'reading' ? 
+                document.getElementById('versesContainer') : 
+                document.getElementById('versesWithTranslation');
+            
+            container.innerHTML = '';
+            
+            versesToShow.forEach((verse, index) => {
+                const verseDiv = document.createElement('div');
+                verseDiv.className = 'verse-item';
+                verseDiv.id = `verse-${verse.numberInSurah}`;
+                
+                const translation = translationVerses ? 
+                    translationVerses[startIndex + index] : null;
+                
+                verseDiv.innerHTML = `
+                    <div class="verse-number">${verse.numberInSurah}</div>
+                    <div class="verse-arabic arabic-text">${verse.text}</div>
+                    ${translation ? `<div class="verse-translation">${translation.text}</div>` : ''}
+                `;
+                
+                container.appendChild(verseDiv);
+            });
+            
+            // Show page navigation
+            document.getElementById('pageNavigation').style.display = 'flex';
+            updatePageIndicator();
+        }
+
+        function updateNavigation() {
+            const prevAyah = document.getElementById('prevAyah');
+            const nextAyah = document.getElementById('nextAyah');
+            const prevPage = document.getElementById('prevPage');
+            const nextPage = document.getElementById('nextPage');
+            
+            if (currentSurah) {
+                // Ayah navigation
+                prevAyah.disabled = currentAyah <= 1;
+                nextAyah.disabled = currentAyah >= currentSurah.numberOfAyahs;
+                
+                // Page navigation
+                const totalPages = Math.ceil(currentSurah.numberOfAyahs / ayahsPerPage);
+                prevPage.disabled = currentPage <= 1;
+                nextPage.disabled = currentPage >= totalPages;
+            }
+        }
+
+        function updatePageIndicator() {
+            if (currentSurah) {
+                const totalPages = Math.ceil(currentSurah.numberOfAyahs / ayahsPerPage);
+                document.getElementById('pageIndicator').textContent = 
+                    `Page ${currentPage} of ${totalPages}`;
+            }
+        }
+
+        async function toggleAudio() {
+            if (!currentSurah) {
+                updateStatusIndicator('error', 'Please select a surah first');
+                return;
+            }
+            
+            if (audioPlayer.paused) {
+                try {
+                    // Load audio for current ayah
+                    const audioUrl = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${currentSurah.number}.mp3`;
+                    audioPlayer.src = audioUrl;
+                    await audioPlayer.play();
+                } catch (error) {
+                    console.error('Audio playback failed:', error);
+                    updateStatusIndicator('error', 'Audio playback failed');
+                }
+            } else {
+                audioPlayer.pause();
+            }
+        }
+
+        function updateAudioButton(state) {
+            const button = document.getElementById('playAudio');
+            const icon = button.querySelector('i');
+            
+            switch (state) {
+                case 'loading':
+                    icon.className = 'fas fa-spinner fa-spin';
+                    button.disabled = true;
+                    break;
+                case 'ready':
+                case 'paused':
+                    icon.className = 'fas fa-play';
+                    button.innerHTML = '<i class="fas fa-play"></i> Play Audio';
+                    button.disabled = false;
+                    break;
+                case 'playing':
+                    icon.className = 'fas fa-pause';
+                    button.innerHTML = '<i class="fas fa-pause"></i> Pause Audio';
+                    button.disabled = false;
+                    break;
+            }
+        }
+
+        function navigateAyah(direction) {
+            if (!currentSurah) return;
+            
+            const newAyah = currentAyah + direction;
+            if (newAyah >= 1 && newAyah <= currentSurah.numberOfAyahs) {
+                currentAyah = newAyah;
+                
+                // Calculate which page this ayah is on
+                const newPage = Math.ceil(currentAyah / ayahsPerPage);
+                if (newPage !== currentPage) {
+                    currentPage = newPage;
+                    loadAndDisplayVerses(currentSurah.number);
+                }
+                
+                // Scroll to verse
+                const verseElement = document.getElementById(`verse-${currentAyah}`);
+                if (verseElement) {
+                    verseElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                
+                updateNavigation();
+            }
+        }
+
+        function navigatePage(direction) {
+            if (!currentSurah) return;
+            
+            const totalPages = Math.ceil(currentSurah.numberOfAyahs / ayahsPerPage);
+            const newPage = currentPage + direction;
+            
+            if (newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                loadAndDisplayVerses(currentSurah.number);
+                updateNavigation();
+            }
+        }
 
         function initializeApp() {
             console.log("🔧 Checking API configurations...");
@@ -837,9 +1532,12 @@
             }
             
             // Register service worker for PWA (only on HTTPS or localhost)
+            // Note: Commented out until sw.js file is created
+            /*
             if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
                 navigator.serviceWorker.register('/sw.js').catch(console.error);
             }
+            */
             
             // Initialize Firebase (when you add your config)
             initializeFirebase();
@@ -905,6 +1603,31 @@
             document.getElementById('startListening').addEventListener('click', startListening);
             document.getElementById('stopListening').addEventListener('click', stopListening);
             document.getElementById('clearResults').addEventListener('click', clearResults);
+
+            // Quran Reader Event Listeners
+            setupQuranReaderEvents();
+        }
+
+        function setupQuranReaderEvents() {
+            // Reader tab switching
+            document.querySelectorAll('.reader-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const mode = tab.dataset.mode;
+                    switchReaderMode(mode);
+                });
+            });
+
+            // Surah selection
+            document.getElementById('surahSelect').addEventListener('change', handleSurahSelection);
+
+            // Audio controls
+            document.getElementById('playAudio').addEventListener('click', toggleAudio);
+            document.getElementById('prevAyah').addEventListener('click', () => navigateAyah(-1));
+            document.getElementById('nextAyah').addEventListener('click', () => navigateAyah(1));
+
+            // Page navigation
+            document.getElementById('prevPage').addEventListener('click', () => navigatePage(-1));
+            document.getElementById('nextPage').addEventListener('click', () => navigatePage(1));
         }
 
         function switchSection(sectionName) {
