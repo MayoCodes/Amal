@@ -1171,22 +1171,22 @@
         // ========================================
         
         // 1. FIREBASE CONFIG - Get from Firebase Console
-        const FIREBASE_CONFIG = {
-            apiKey: "YOUR_FIREBASE_API_KEY",
-            authDomain: "YOUR_PROJECT.firebaseapp.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
-        };
-        
-        // 2. GEMINI API KEY - Get from Google AI Studio
-        const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY";
+        const firebaseConfig = {
+            apiKey: "AIzaSyC2Vo_w2IdxZ3cDSKPKMVJfIeq003ziJoE", 
+            authDomain: "amal-987d8.firebaseapp.com", 
+            databaseURL: "https://amal-987d8-default-rtdb.firebaseio.com", 
+            projectId: "amal-987d8", 
+            storageBucket: "amal-987d8.firebasestorage.app", 
+            messagingSenderId: "243812225551", 
+            appId: "1:243812225551:web:db78ff0e8e58e343c4c97a", 
+            measurementId: "G-GL0ZWVZEVC" };
+             // 2. GEMINI API KEY - Get from Google AI Studio 
+            const GEMINI_API_KEY = "AIzaSyD-LS_IeJhdHptukFXDik65nSyJdgFICqg";
         
         // 3. Al-Quran Cloud API (Free - No key needed)
         const QURAN_API_BASE = "https://api.alquran.cloud/v1";
         
-    // ========================================
+      // ========================================
         // Global app state
         let currentUser = null;
         let isListening = false;
